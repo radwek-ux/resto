@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOMAD | Editorial Catalog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style-v3.css">
+</head>
+<body>
+
+    <div class="grain"></div>
+
+    <nav class="nav-editorial">
+        <div class="nav-left">EST. 2025</div>
+        <div class="nav-center">NOMAD</div>
+        <div class="nav-right" onclick="toggleCart()">
+            CART <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <header class="hero-editorial">
+        <div class="hero-content">
+            <h1>VOL. 01</h1>
+            <p>A collection of objects designed for <em>modern</em> living.</p>
+        </div>
+    </header>
+
+    <main class="editorial-grid" id="product-list">
+        </main>
+
+    <footer class="footer-editorial">
+        <div class="footer-wrap">
+            <div class="footer-brand">NOMAD.</div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <span>INFO</span>
+                    <p>hello@nomad.com</p>
+                    <p>+62 811 9900 880</p>
+                </div>
+                <div class="link-group">
+                    <span>SOCIAL</span>
+                    <a href="#">IG</a> / <a href="#">TW</a> / <a href="#">TK</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-note">SCROLL TO EXPLORE &copy; 2025</div>
+    </footer>
+
+    <div id="side-cart" class="cart-v3">
+        <div class="cart-v3-inner">
+            <div class="cart-v3-header">
+                <h3>CHECKOUT LIST</h3>
+                <button onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cart-items" class="cart-v3-body"></div>
+            <div class="cart-v3-footer">
+                <div class="total-v3">
+                    <span>TOTAL</span>
+                    <span id="total-price">Rp 0</span>
+                </div>
+                <button class="btn-checkout-v3" onclick="openPayment()">PROCEED</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pay-modal" class="modal-v3">
+        <div class="modal-v3-box">
+            <h2>PAYMENT</h2>
+            <p>BCA Transfer: 990 122 3110</p>
+            <p>A/N NOMAD COLLECTIVE</p>
+            <button class="wa-v3" onclick="confirmWA()">CONFIRM WHATSAPP</button>
+            <button onclick="closePayment()" class="back-v3">CLOSE</button>
+        </div>
+    </div>
+
+    <script src="script-v3.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+:root {
+    --bg: #141412; /* Gelap hangat */
+    --text: #e6e2d3; /* Putih tulang */
+    --accent: #d27b4e; /* Terakota */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background-color: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+/* Grain Effect */
+.grain::before {
+    content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/7/76/1k_filmgrain.png");
+    opacity: 0.05; pointer-events: none; z-index: 9999;
+}
+
+/* Nav */
+.nav-editorial {
+    position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between;
+    padding: 30px 50px; z-index: 100; mix-blend-mode: difference;
+}
+.nav-center { font-family: 'Oswald', sans-serif; font-size: 1.5rem; letter-spacing: 5px; }
+.nav-right { cursor: pointer; border: 1px solid var(--text); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; }
+
+/* Hero */
+.hero-editorial { height: 80vh; display: flex; align-items: center; padding: 0 10%; border-bottom: 1px solid rgba(230,226,211,0.1); }
+.hero-editorial h1 { font-family: 'Oswald', sans-serif; font-size: 12vw; line-height: 0.8; color: var(--accent); }
+.hero-editorial p { font-family: 'EB Garamond', serif; font-size: 2rem; max-width: 400px; margin-top: 20px; }
+
+/* Editorial Grid */
+.editorial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding: 100px 10%; }
+
+.product-v3 { position: relative; width: 100%; }
+.product-v3:nth-child(even) { margin-top: 150px; } /* Asymmetric effect */
+
+.img-v3-wrap { width: 100%; height: 500px; overflow: hidden; position: relative; }
+.product-v3 img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%); transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.product-v3:hover img { transform: scale(1.05) rotate(1deg); filter: grayscale(0%); }
+
+.info-v3 { margin-top: 25px; }
+.info-v3 h3 { font-family: 'Oswald', sans-serif; font-size: 1.5rem; letter-spacing: 1px; }
+.info-v3 span { color: var(--accent); display: block; margin: 10px 0; }
+.add-v3 { background: transparent; border: none; color: var(--text); border-bottom: 2px solid var(--accent); cursor: pointer; padding: 5px 0; font-size: 0.7rem; font-weight: bold; letter-spacing: 2px; }
+
+/* Cart Drawer */
+.cart-v3 { position: fixed; right: -100%; top: 0; width: 100%; height: 100%; background: #1a1a18; z-index: 1000; transition: 0.6s ease; display: flex; justify-content: flex-end; }
+.cart-v3.active { right: 0; }
+.cart-v3-inner { width: 100%; max-width: 500px; background: var(--bg); height: 100%; padding: 60px; display: flex; flex-direction: column; }
+
+/* Footer */
+.footer-editorial { padding: 100px 10%; border-top: 1px solid rgba(230,226,211,0.1); }
+.footer-wrap { display: flex; justify-content: space-between; align-items: flex-end; }
+.footer-brand { font-family: 'Oswald', sans-serif; font-size: 8vw; line-height: 0.8; opacity: 0.1; }
+.link-group { margin-bottom: 30px; }
+.link-group span { font-size: 0.6rem; letter-spacing: 3px; color: var(--accent); display: block; margin-bottom: 10px; }
+.link-group p, .link-group a { color: var(--text); text-decoration: none; font-size: 0.9rem; }
+
+@media (max-width: 768px) {
+    .editorial-grid { grid-template-columns: 1fr; }
+    .product-v3:nth-child(even) { margin-top: 0; }
+}
